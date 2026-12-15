@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Ahmed Iftikhar: Mobile App Developer specialising in Android (Kotlin, Java) and AI Engineer in Karachi. Android apps with LLMs, RAG and computer vision built in.">
+<meta name="description" content="Ahmed Iftikhar: Mobile App Developer specialising in Android (Kotlin, Java) and AI Engineer in Karachi. Android apps with LLMs, RAG and computer vision built in, plus YOLO and OpenCV vision systems and LangGraph agents.">
 <meta name="theme-color" content="#F5F5F7">
 <meta property="og:title" content="Ahmed Iftikhar · Mobile App Developer & AI Engineer">
 <meta property="og:description" content="Native Android apps in Kotlin and Java, with AI built in.">
@@ -213,6 +213,36 @@ section{padding-block:clamp(80px,11vw,140px)}
 .live-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:#34C759}
 @media(max-width:760px){.prod-grid{grid-template-columns:1fr}.papp{padding:22px}.papp .aicon{width:80px;height:80px}}
 
+/* ===== CV spotlight ===== */
+.spot{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center;padding:clamp(24px,4vw,48px);border-radius:40px}
+.spot .tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink2);padding:6px 12px 6px 8px;border-radius:999px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);width:max-content}
+.spot .tag img{width:18px;height:18px}
+.spot h3{font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spacing:-.045em;margin-top:14px}
+.spot .lead{color:var(--ink2);font-size:clamp(16px,1.5vw,18px);margin-top:14px}
+.feats{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.feats li{display:flex;gap:12px;align-items:flex-start}
+.feats .fi{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700;background:var(--g)}
+.feats b{display:block;font-size:15.5px;letter-spacing:-.015em}
+.feats span{font-size:14.5px;color:var(--ink2)}
+.spot .techs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.spot .techs span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.spot .techs img{width:16px;height:16px}
+.spot .gh{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:600;font-size:15px;color:var(--blue)}
+.spot .gh img{width:18px;height:18px}
+.visual{position:relative;padding-bottom:16%}
+.visual .main{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,30,70,.5);transform:rotate(-1.2deg);transition:transform 1s var(--spring)}
+.visual .main img{width:100%;height:auto}
+.visual .main .scan{position:absolute;left:0;right:0;top:0;height:30%;background:linear-gradient(180deg,transparent,rgba(52,199,89,.18),transparent);animation:scan 3.2s ease-in-out infinite}
+@keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(330%)}}
+.visual .over{position:absolute;right:-4%;bottom:0;width:62%;border-radius:16px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(20,30,70,.55),0 0 0 6px rgba(255,255,255,.85);transform:rotate(2deg);transition:transform 1s var(--spring)}
+.visual .over img{width:100%;height:auto}
+.spot:hover .visual .main{transform:rotate(0) scale(1.01)}
+.spot:hover .visual .over{transform:rotate(0) translateY(-6px)}
+.visual .live{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:6px 10px;border-radius:999px;z-index:2}
+.visual .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#FF3B30;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:900px){.spot{grid-template-columns:1fr}.visual{order:-1;padding-bottom:20%}.visual .over{right:0}}
+
 /* ===== pinned phone story ===== */
 .story{padding-block:0}
 .story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
@@ -367,6 +397,7 @@ section{padding-block:clamp(80px,11vw,140px)}
 .card .art{position:relative;aspect-ratio:4/4.4;max-width:100%;background:var(--g);overflow:hidden;display:grid;place-items:center}
 .card .art img.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;transition:transform 1.2s var(--soft)}
 .card:hover .art img.shot{transform:scale(1.05)}
+.card .art img.shot.contain{object-fit:contain;object-position:50% 50%;padding:10px}
 .card .art .big{position:relative;width:96px;height:96px;border-radius:24px;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 20px 40px -14px rgba(0,0,0,.4),inset 0 1px 0 #fff;transition:transform .9s var(--spring)}
 .card .art .big img{width:56px;height:56px}
 .card:hover .art .big{transform:scale(1.1) rotate(-6deg)}
@@ -406,7 +437,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
 .pre{opacity:0;transform:translateY(46px) scale(.97);filter:blur(8px)}
 .in{opacity:1;transform:none;filter:none;transition:opacity .9s var(--soft),transform 1.3s var(--spring),filter .9s var(--soft)}
-@media(prefers-reduced-motion:reduce){.field i,.bars i,.marq .tr,.grad,.route,.rider,.beam,.typing i,.steps i.a,.s-pdf .pt span{animation:none}.pre{opacity:1;transform:none;filter:none}.chapter{opacity:1;transform:none}*{transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){.field i,.bars i,.marq .tr,.grad,.route,.rider,.beam,.typing i,.steps i.a,.s-pdf .pt span,.visual .main .scan,.visual .live::before{animation:none}.pre{opacity:1;transform:none;filter:none}.chapter{opacity:1;transform:none}*{transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -457,8 +488,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <div class="widget glass w3" data-depth="-0.8">
         <div class="top"><img src="icons/python.svg" alt=""><span class="k">AI Engineering</span></div>
         <div class="v">LLMs · RAG · Vision</div>
-        <div class="s">Agents and automation</div>
-        <div class="stack-ic"><span><img src="icons/python.svg" alt="Python"></span><span><img src="icons/langchain.svg" alt="LangGraph"></span><span><img src="icons/ollama.svg" alt="Ollama"></span><span><img src="icons/fastapi.svg" alt="FastAPI"></span><span><img src="icons/n8n.svg" alt="n8n"></span></div>
+        <div class="s">YOLO, OpenCV, LangGraph, Ollama</div>
+        <div class="stack-ic"><span><img src="icons/python.svg" alt="Python"></span><span><img src="icons/pytorch.svg" alt="PyTorch"></span><span><img src="icons/opencv.svg" alt="OpenCV"></span><span><img src="icons/langchain.svg" alt="LangGraph"></span><span><img src="icons/ollama.svg" alt="Ollama"></span></div>
       </div>
       <div class="widget glass w4" data-depth="0.7">
         <div class="k">The idea</div>
@@ -506,8 +537,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         <article class="chapter on" data-s="0">
           <span class="tag glass"><img src="icons/python.svg" alt="">Android × Computer vision</span>
           <h3>Point. Scan. Understood.</h3>
-          <p>Pharma Scan reads prescriptions through the phone camera and turns them into clear, structured information. An Android client paired with a Python vision backend.</p>
-          <div class="techs"><span><img src="icons/android.svg" alt="">Android</span><span><img src="icons/java.svg" alt="">Java</span><span><img src="icons/python.svg" alt="">Python</span></div>
+          <p>Pharma Scan reads prescriptions through the phone camera and turns them into clear, structured information. Behind the Android client sits a Python AI engine with RapidFuzz OCR text correction and a rule-based dosage fallback.</p>
+          <div class="techs"><span><img src="icons/android.svg" alt="">Android</span><span><img src="icons/java.svg" alt="">Java</span><span><img src="icons/python.svg" alt="">Python</span><span>OCR · RapidFuzz</span></div>
         </article>
         <article class="chapter" data-s="1">
           <span class="tag glass"><img src="icons/android.svg" alt="">Android × LLM</span>
@@ -569,6 +600,31 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   </div>
 </section>
 
+<section id="vision" style="padding-top:0">
+  <div class="wrap">
+    <div class="shead"><span class="eyebrow">AI Engineering</span><h2>Computer vision, <span class="grad">in the real world.</span></h2></div>
+    <article class="spot glass">
+      <div>
+        <span class="tag"><img src="icons/opencv.svg" alt="">AI · Computer vision</span>
+        <h3>CCTV Entry Counter &amp; Age Categorization</h3>
+        <p class="lead">Turns ordinary CCTV footage into store traffic intelligence. It counts who walks in, classifies them by age group and feeds a footfall analytics dashboard for retail stores, offices and commercial outlets.</p>
+        <ul class="feats">
+          <li><span class="fi" style="--g:linear-gradient(145deg,#34C759,#1E9B57)">✓</span><div><b>Precise entry tracking</b><span>Counts incoming visitors only, and blocks exits and background movement such as staff or mannequins.</span></div></li>
+          <li><span class="fi" style="--g:linear-gradient(145deg,#5E9BFF,#2F6BFF)">◐</span><div><b>Age categorization</b><span>Classifies each visitor as Young or Old/Adult as they cross the entry line.</span></div></li>
+          <li><span class="fi" style="--g:linear-gradient(145deg,#FF9F0A,#FF5E3A)">☼</span><div><b>Robust in hard conditions</b><span>Keeps tracking accurate under difficult lighting, shadows and near structural pillars.</span></div></li>
+          <li><span class="fi" style="--g:linear-gradient(145deg,#BF5AF2,#5E5CE6)">▤</span><div><b>Footfall analytics</b><span>Hourly breakdowns, peak traffic hours and cumulative entries per outlet, with CSV export.</span></div></li>
+        </ul>
+        <div class="techs"><span><img src="icons/python.svg" alt="">Python</span><span><img src="icons/opencv.svg" alt="">OpenCV</span><span>YOLO · detection &amp; tracking</span><span>CV heuristics</span></div>
+        <a class="gh" href="https://github.com/AhmedIftikhar02/CCTV-Entry-Counter" target="_blank" rel="noopener"><img src="icons/github.svg" alt="">View on GitHub ↗</a>
+      </div>
+      <div class="visual">
+        <div class="main"><span class="live">LIVE · Entry line</span><img src="shots/cctv-detect.jpg" alt="CCTV frame with visitors boxed, tagged Young, and a running total of entries"><span class="scan"></span></div>
+        <div class="over"><img src="shots/cctv-dash.jpg" alt="Footfall analytics dashboard with hourly entries and cumulative progression charts"></div>
+      </div>
+    </article>
+  </div>
+</section>
+
 <section style="padding-top:0">
   <div class="wrap">
     <div class="shead"><span class="eyebrow">At a glance</span><h2>Three years.<br><span class="grad">Real products.</span></h2></div>
@@ -612,9 +668,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <div>
         <div class="group-h"><h3>AI Engineering</h3><span>Projects · ongoing</span></div>
         <div class="list glass">
-          <div class="row"><span class="ic"><img src="icons/python.svg" alt=""></span><p><b>AI inside mobile apps.</b> LLM health assistant (SehatCare), prescription reading with computer vision (Pharma Scan) and an AI PDF summarizer, each with an Android client.</p></div>
-          <div class="row"><span class="ic"><img src="icons/langchain.svg" alt=""></span><p><b>Agents and RAG.</b> A stateful support agent on LangGraph, Groq and Supabase PostgreSQL.</p></div>
-          <div class="row"><span class="ic"><img src="icons/n8n.svg" alt=""></span><p><b>Automation.</b> Local Gmail automation with n8n and a self-hosted Ollama model.</p></div>
+          <div class="row"><span class="ic"><img src="icons/opencv.svg" alt=""></span><p><b>Computer vision.</b> CCTV entry counting and age categorization with YOLO and OpenCV, plus a footfall analytics dashboard.</p></div>
+          <div class="row"><span class="ic"><img src="icons/python.svg" alt=""></span><p><b>AI inside mobile apps.</b> Pharma Scan's prescription AI engine with RapidFuzz OCR correction, the SehatCare LLM assistant and an AI PDF summarizer.</p></div>
+          <div class="row"><span class="ic"><img src="icons/langchain.svg" alt=""></span><p><b>Agents.</b> A stateful support agent with LangGraph memory, Groq function calling and human-in-the-loop escalation.</p></div>
+          <div class="row"><span class="ic"><img src="icons/n8n.svg" alt=""></span><p><b>Local LLM automation.</b> Review reply and inbox agents with n8n, Docker and Llama 3.2 on Ollama.</p></div>
         </div>
       </div>
       <div>
@@ -667,13 +724,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   const I=n=>`icons/${n}.svg`;
 
   /* data */
-  const tech=[['android','Android'],['kotlin','Kotlin'],['java','Java'],['jetpackcompose','Compose'],['flutter','Flutter'],['firebase','Firebase'],['python','Python'],['langchain','LangGraph'],['ollama','Ollama'],['fastapi','FastAPI'],['n8n','n8n'],['supabase','Supabase'],['nodejs','Node.js'],['mongodb','MongoDB'],['postgresql','PostgreSQL'],['streamlit','Streamlit'],['dart','Dart'],['webrtc','WebRTC'],['git','Git'],['github','GitHub']];
+  const tech=[['android','Android'],['kotlin','Kotlin'],['java','Java'],['jetpackcompose','Compose'],['flutter','Flutter'],['firebase','Firebase'],['python','Python'],['pytorch','PyTorch'],['opencv','OpenCV'],['langchain','LangGraph'],['ollama','Ollama'],['n8n','n8n'],['fastapi','FastAPI'],['docker','Docker'],['supabase','Supabase'],['nodejs','Node.js'],['mongodb','MongoDB'],['postgresql','PostgreSQL'],['nestjs','NestJS'],['streamlit','Streamlit'],['dart','Dart'],['webrtc','WebRTC'],['git','Git'],['github','GitHub']];
   $('#icons').innerHTML=tech.slice(0,18).map(([f,n])=>`<div class="app"><i><img src="${I(f)}" alt=""></i><span>${n}</span></div>`).join('');
   const mq=tech.map(([f,n])=>`<span class="lg"><img src="${I(f)}" alt="">${n}</span>`).join('');
   $('#marq').innerHTML=mq+mq;
 
   const GH='https://github.com/AhmedIftikhar02/';
   const P=[
+    {n:'CarePlus HMS',c:'Healthcare · Clinic & OPD',t:'android',r:'CarePlus-HMS---Prototype',img:'careplus',d:'One system, three roles. Patients track live OPD tokens and get digital prescriptions, reception runs the queue and analytics, doctors see history and write prescriptions fast.',i:['flutter','dart'],g:'#EEF3F8'},
+    {n:'Support Agent',c:'AI · Agents',t:'ai',r:'Stateful-Support-Agent',img:'support-agent',fit:'contain',d:'Stateful support agent that queries live orders, keeps memory across turns and escalates refunds to a human supervisor.',i:['python','langchain','supabase','streamlit'],g:'#0E1117'},
+    {n:'Review Reply Agent',c:'AI · Automation',t:'ai',img:'review-reply',d:'Local workflow that batch-processes customer reviews, analyzes sentiment and writes context-aware replies with Llama 3.2.',i:['n8n','ollama','docker'],g:'#F4F3FF'},
     {n:'Fanfare',c:'Social · Freelance',t:'android',r:'Fanfare-Social-Media-App-Backend',img:'fanfare',d:'Real-time chat, live sports scores, match updates and breaking news.',i:['kotlin','nodejs'],g:'#0B1220'},
     {n:'SehatCare',c:'AI · Health',t:'ai',r:'sehatcare-chatbot-app',img:'sehatcare',d:'Healthcare assistant with its own backend and an LLM that answers health questions.',i:['java','nodejs'],g:'#FFF'},
     {n:'AI PDF Summarizer',c:'AI · Productivity',t:'ai',img:'pdf-summarizer',d:'Reads long PDFs and summarizes them into simple, easy-to-read points.',i:['android','python'],g:'#111'},
@@ -681,12 +741,12 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     {n:'Echo Play',c:'Media',t:'android',r:'EchoPlay',img:'echoplay',d:'Offline music player with background playback and a sticky notification.',i:['kotlin','android'],g:'#F3D9F5'},
     {n:'Screen Recorder',c:'Utility',t:'android',r:'Screen-Recording-App',img:'screen-recorder',d:'Records the screen with system and mic audio, mute options and floating controls.',i:['kotlin','android'],g:'#FF6A1A'},
     {n:'Store Scraper',c:'Full stack',t:'ai',img:'scraper',d:'Collects third-party seller data from online stores; FastAPI backend, Android front end.',i:['fastapi','mongodb','android'],g:'#F2F4F7'},
-    {n:'Inbox Agent',c:'AI · Automation',t:'ai',r:'AI-Inbox-Agent',d:'Local Gmail automation with n8n and a self-hosted Ollama model.',i:['n8n','ollama','gmail'],g:'linear-gradient(150deg,#A8A6FF,#5E5CE6 55%,#3634A3)'},
+    {n:'Inbox Agent',c:'AI · Automation',t:'ai',r:'AI-Inbox-Agent',d:'Classifies incoming Gmail, drafts replies and labels processed mail on a daily schedule, with n8n and Llama 3.2 on Ollama.',i:['n8n','ollama','gmail'],g:'linear-gradient(150deg,#A8A6FF,#5E5CE6 55%,#3634A3)'},
     {n:'Qall',c:'Calling · Personal',t:'android',r:'Qall-Calling-Chating-App',d:'One-to-one voice, video and chat app.',i:['kotlin','webrtc'],g:'linear-gradient(150deg,#FF8FA8,#FF375F 55%,#C2185B)'}
   ];
   $('#rail').innerHTML=P.map(p=>{const tag=p.r?'a':'div',href=p.r?` href="${GH+p.r}" target="_blank" rel="noopener"`:'';
     return `<${tag} class="card glass" data-t="${p.t}" style="--g:${p.g}"${href}>
-      <div class="art">${p.img?`<img class="shot" src="shots/${p.img}.jpg" alt="${p.n} app screens" loading="lazy">`:`<span class="orb"></span><div class="big"><img src="${I(p.i[0])}" alt=""></div>`}</div>
+      <div class="art">${p.img?`<img class="shot${p.fit?' contain':''}" src="shots/${p.img}.jpg" alt="${p.n} screens" loading="lazy">`:`<span class="orb"></span><div class="big"><img src="${I(p.i[0])}" alt=""></div>`}</div>
       <div class="meta"><div class="tx"><h3>${p.n}</h3><div class="ctx">${p.c}</div></div><span class="get${p.r?'':' off'}">${p.r?'VIEW':'PRIVATE'}</span></div>
       <p class="desc">${p.d}</p>
       <div class="techs">${p.i.map(x=>`<span><img src="${I(x)}" alt=""></span>`).join('')}<span style="background:none;box-shadow:none;width:auto"><img src="${I('github')}" alt="" style="opacity:${p.r?1:.25}"></span></div></${tag}>`;}).join('');
@@ -703,7 +763,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
   /* island */
   const isl=$('#island'), txt=$('#islandTxt');
-  const msgs=['Available for new work','Android Developer at PAK DATA','Mobile apps with AI inside','Kotlin · Java · LLMs · RAG','Based in Karachi, Pakistan'];
+  const msgs=['Available for new work','Android Developer at PAK DATA','Mobile apps with AI inside','Kotlin · Java · LLMs · YOLO','Based in Karachi, Pakistan'];
   let mi=0; const fit=()=>{isl.style.width=(txt.scrollWidth+52)+'px';};
   fit(); if(document.fonts) document.fonts.ready.then(fit);
   if(!reduce) setInterval(()=>{isl.classList.add('swap');setTimeout(()=>{mi=(mi+1)%msgs.length;txt.textContent=msgs[mi];fit();isl.style.height='44px';setTimeout(()=>isl.style.height='37px',420);isl.classList.remove('swap');},260);},3200);
@@ -785,7 +845,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
   /* reveals */
   const vh=innerHeight;
-  const items=$$('.shead, .tile, .groups > div, .contact-card, .statement, .logos, .card, .papp');
+  const items=$$('.shead, .tile, .groups > div, .contact-card, .statement, .logos, .card, .papp, .spot');
   items.forEach(el=>{if(el.getBoundingClientRect().top>vh*.95) el.classList.add('pre');});
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;const d=Math.max(0,[...el.parentElement.children].indexOf(el))%6*80;setTimeout(()=>{el.classList.add('in');el.classList.remove('pre');},d);io.unobserve(el);}),{rootMargin:'0px 0px -8% 0px'});
   items.forEach(el=>el.classList.contains('pre')&&io.observe(el));
