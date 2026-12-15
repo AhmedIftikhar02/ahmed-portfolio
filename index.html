@@ -731,6 +731,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
   const GH='https://github.com/AhmedIftikhar02/';
   const P=[
+    {n:'SalonFlow',c:'Android · Salon & queue management',t:'android',r:'SalonFlowApp',img:'salonflow',d:'Four roles across 11 screens: slot booking, live queue tokens, walk-ins, billing, a stylist workstation and owner revenue, all synced in real time.',i:['kotlin','jetpackcompose','supabase'],g:'#0D1F1A'},
     {n:'CarePlus HMS',c:'Healthcare · Clinic & OPD',t:'android',r:'CarePlus-HMS---Prototype',img:'careplus',d:'One system, three roles. Patients track live OPD tokens and get digital prescriptions, reception runs the queue and analytics, doctors see history and write prescriptions fast.',i:['flutter','dart'],g:'#EEF3F8'},
     {n:'Support Agent',c:'AI · Agents',t:'ai',r:'Stateful-Support-Agent',img:'support-agent',fit:'contain',d:'Stateful support agent that queries live orders, keeps memory across turns and escalates refunds to a human supervisor.',i:['python','langchain','supabase','streamlit'],g:'#0E1117'},
     {n:'Review Reply Agent',c:'AI · Automation',t:'ai',img:'review-reply',d:'Local workflow that batch-processes customer reviews, analyzes sentiment and writes context-aware replies with Llama 3.2.',i:['n8n','ollama','docker'],g:'#F4F3FF'},
@@ -742,7 +743,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     {n:'Screen Recorder',c:'Utility',t:'android',r:'Screen-Recording-App',img:'screen-recorder',d:'Records the screen with system and mic audio, mute options and floating controls.',i:['kotlin','android'],g:'#FF6A1A'},
     {n:'Store Scraper',c:'Full stack',t:'ai',img:'scraper',d:'Collects third-party seller data from online stores; FastAPI backend, Android front end.',i:['fastapi','mongodb','android'],g:'#F2F4F7'},
     {n:'Inbox Agent',c:'AI · Automation',t:'ai',r:'AI-Inbox-Agent',d:'Classifies incoming Gmail, drafts replies and labels processed mail on a daily schedule, with n8n and Llama 3.2 on Ollama.',i:['n8n','ollama','gmail'],g:'linear-gradient(150deg,#A8A6FF,#5E5CE6 55%,#3634A3)'},
-    {n:'Qall',c:'Calling · Personal',t:'android',r:'Qall-Calling-Chating-App',d:'One-to-one voice, video and chat app.',i:['kotlin','webrtc'],g:'linear-gradient(150deg,#FF8FA8,#FF375F 55%,#C2185B)'}
   ];
   $('#rail').innerHTML=P.map(p=>{const tag=p.r?'a':'div',href=p.r?` href="${GH+p.r}" target="_blank" rel="noopener"`:'';
     return `<${tag} class="card glass" data-t="${p.t}" style="--g:${p.g}"${href}>
