@@ -875,7 +875,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     const history=[]; let busy=false, greeted=false;
     const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
     const linkify=t=>esc(t).replace(/(https?:\/\/[^\s)]+|(?:play\.google\.com|github\.com|linkedin\.com|ahmediftikhar02\.github\.io)\/[^\s),]+)/g,u=>`<a href="${u.startsWith('http')?u:'https://'+u}" target="_blank" rel="noopener">${u}</a>`).replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g,'<b>$1</b>');
-    function add(role,text,cls){const d=document.createElement('div');d.className='bub '+(role==='user'?'me':'bot')+(cls?' '+cls:'');d.innerHTML=role==='user'?esc(text):linkify(text);body.appendChild(d);body.scrollTop=body.scrollHeight;return d;}
+    const md=t=>linkify(t.replace(/^\s*[-*]\s+/gm,'• ')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+    function add(role,text,cls){const d=document.createElement('div');d.className='bub '+(role==='user'?'me':'bot')+(cls?' '+cls:'');d.innerHTML=role==='user'?esc(text):md(text);body.appendChild(d);body.scrollTop=body.scrollHeight;return d;}
     function open(){panel.classList.add('open');panel.setAttribute('aria-hidden','false');fab.classList.add('open');if(lenis)lenis.stop();
       if(!greeted){greeted=true;add('assistant',"Hi! I'm Ahmed's AI assistant. Ask me anything about his Android and AI work, projects, or how to reach him.");}
       setTimeout(()=>input.focus(),350);}
