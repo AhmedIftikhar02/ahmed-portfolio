@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Ahmed Iftikhar: Android Engineer and AI Engineer in Karachi. Production Android apps with WebRTC calling, live streaming and real-time ordering, plus LLM and computer vision systems.">
+<meta name="description" content="Ahmed Iftikhar: Mobile App Developer specialising in Android (Kotlin, Java) and AI Engineer in Karachi. Android apps with LLMs, RAG and computer vision built in.">
 <meta name="theme-color" content="#F5F5F7">
-<meta property="og:title" content="Ahmed Iftikhar · Android & AI Engineer">
-<meta property="og:description" content="Production Android apps with live calling and real-time ordering. And the AI that makes them think.">
+<meta property="og:title" content="Ahmed Iftikhar · Mobile App Developer & AI Engineer">
+<meta property="og:description" content="Native Android apps in Kotlin and Java, with AI built in.">
 <meta property="og:image" content="https://ahmediftikhar02.github.io/ahmed-portfolio/ahmed.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="ahmed.webp">
@@ -256,11 +256,23 @@ section{padding-block:clamp(80px,11vw,140px)}
 .s-scan .res b{font-size:15px}
 .s-scan .res .r{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.9}
 .s-scan .res .r i{width:56%;height:6px;border-radius:3px;background:rgba(255,255,255,.3)}
+/* screen: pdf */
+.s-pdf{background:linear-gradient(180deg,#1C1C1E,#0B0B0C);color:#fff}
+.s-pdf .doc{position:absolute;top:58px;left:14px;right:14px;display:flex;gap:10px;align-items:center;padding:12px;border-radius:18px;background:rgba(255,255,255,.08)}
+.s-pdf .pdf{flex:none;width:38px;height:46px;border-radius:8px;background:linear-gradient(160deg,#FF6B3D,#E0301E);display:grid;place-items:center;font-weight:800;font-size:11px}
+.s-pdf .doc b{display:block;font-size:13px}.s-pdf .doc small{font-size:11px;color:#FF9F6B}
+.s-pdf .sum{position:absolute;top:140px;left:14px;right:14px;display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:18px;background:rgba(255,255,255,.06)}
+.s-pdf .sum b{font-size:14px}
+.s-pdf .pt{display:flex;gap:8px;align-items:center}
+.s-pdf .pt i{flex:none;width:7px;height:7px;border-radius:50%;background:#FF7A45}
+.s-pdf .pt span{height:7px;width:92%;border-radius:4px;background:linear-gradient(90deg,rgba(255,255,255,.45),rgba(255,255,255,.15));background-size:200% 100%;animation:shimmer 1.8s linear infinite}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.s-pdf .pdfbtn{position:absolute;left:14px;right:14px;bottom:34px;height:42px;border-radius:21px;display:grid;place-items:center;font-weight:600;font-size:13px;background:linear-gradient(90deg,#FF6B3D,#E0301E)}
 /* screen 4: chat */
 .s-chat{background:#fff;color:var(--ink)}
 .s-chat .hd{position:absolute;top:50px;left:0;right:0;text-align:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .s-chat .hd b{display:block;font-size:14px}
-.s-chat .hd span{font-size:11px;color:#34C759}
+.s-chat .hd span{font-size:11px;color:#0A84FF}
 .msgs{position:absolute;top:104px;left:12px;right:12px;display:flex;flex-direction:column;gap:8px}
 .m{max-width:78%;padding:9px 13px;border-radius:18px;font-size:13px;line-height:1.3}
 .m.u{align-self:flex-end;background:#0A84FF;color:#fff;border-bottom-right-radius:6px}
@@ -299,7 +311,7 @@ section{padding-block:clamp(80px,11vw,140px)}
 .app i img{width:58%;height:58%;object-fit:contain}
 .app:hover i{transform:translateY(-6px) scale(1.08) rotate(-3deg)}
 .app span{font-size:11.5px;color:var(--ink2);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.hafiz{background:linear-gradient(160deg,rgba(255,250,240,.85),rgba(255,240,220,.5))}
+.duo{background:linear-gradient(160deg,rgba(240,246,255,.85),rgba(245,236,255,.55))}
 @media(max-width:520px){.code{font-size:11px}.tile{padding:22px}}
 @media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.t-a,.t-b{grid-column:span 1}.t-c,.t-d,.t-e,.t-f,.t-g{grid-column:span 2}.icons{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
@@ -367,7 +379,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
 .pre{opacity:0;transform:translateY(46px) scale(.97);filter:blur(8px)}
 .in{opacity:1;transform:none;filter:none;transition:opacity .9s var(--soft),transform 1.3s var(--spring),filter .9s var(--soft)}
-@media(prefers-reduced-motion:reduce){.field i,.bars i,.marq .tr,.grad,.route,.rider,.beam,.typing i,.steps i.a{animation:none}.pre{opacity:1;transform:none;filter:none}.chapter{opacity:1;transform:none}*{transition-duration:.01ms!important}}
+@media(prefers-reduced-motion:reduce){.field i,.bars i,.marq .tr,.grad,.route,.rider,.beam,.typing i,.steps i.a,.s-pdf .pt span{animation:none}.pre{opacity:1;transform:none;filter:none}.chapter{opacity:1;transform:none}*{transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
@@ -391,9 +403,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 <header class="hero" id="top">
   <div class="wrap">
     <div class="island" id="island"><span class="dot"></span><span class="txt" id="islandTxt">Available for new work</span></div>
-    <div class="eyebrow">Android Engineer. AI Engineer.</div>
+    <div class="eyebrow">Mobile App Developer. AI Engineer.</div>
     <h1 id="h1">Ahmed <span class="grad">Iftikhar.</span></h1>
-    <p class="sub">Production Android apps with live calling and real-time ordering. And the AI that makes them think.</p>
+    <p class="sub">Native Android apps in Kotlin and Java, with AI built in. I bring LLMs, RAG and computer vision into the apps people use every day.</p>
     <div class="ctas">
       <a class="btn blue mag" href="#story">See my work</a>
       <a class="btn ghost" href="#contact">Get in touch <span class="chev">›</span></a>
@@ -402,13 +414,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <div class="portrait" id="portrait">
         <img src="ahmed.webp" alt="Ahmed Iftikhar in a navy blazer against a blue backdrop">
         <div class="glare"></div>
-        <div class="cap"><div><b>Ahmed Iftikhar</b><span>Android Developer · Bitrixon</span></div><span class="ok" aria-hidden="true">✓</span></div>
+        <div class="cap"><div><b>Ahmed Iftikhar</b><span>Android Developer · PAK DATA</span></div><span class="ok" aria-hidden="true">✓</span></div>
       </div>
       <div class="widget glass w1" data-depth="0.6">
-        <div class="top"><img src="icons/webrtc.svg" alt=""><span class="k">Now building</span></div>
-        <div class="v">Live streaming</div>
-        <div class="s">WebRTC · Jetpack Compose</div>
-        <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="top"><img src="icons/android.svg" alt=""><span class="k">Speciality</span></div>
+        <div class="v">Android apps</div>
+        <div class="s">Kotlin · Java · Jetpack Compose</div>
+        <div class="stack-ic"><span><img src="icons/android.svg" alt="Android"></span><span><img src="icons/kotlin.svg" alt="Kotlin"></span><span><img src="icons/java.svg" alt="Java"></span><span><img src="icons/jetpackcompose.svg" alt="Jetpack Compose"></span><span><img src="icons/flutter.svg" alt="Flutter"></span></div>
       </div>
       <div class="widget glass w2" data-depth="-0.5">
         <div class="k">Karachi</div>
@@ -416,15 +428,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         <div class="s">Pakistan Standard Time</div>
       </div>
       <div class="widget glass w3" data-depth="-0.8">
-        <div class="ring">
-          <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24" fill="none" stroke="rgba(118,118,128,.18)" stroke-width="7"/><circle id="ringArc" cx="29" cy="29" r="24" fill="none" stroke="url(#rg)" stroke-width="7" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="37.7" transform="rotate(-90 29 29)"/><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#8E5CF7"/><stop offset="1" stop-color="#2F6BFF"/></linearGradient></defs></svg>
-          <div><div class="k">BS Artificial Intelligence</div><div class="v" style="font-size:19px;margin-top:2px">7th semester</div><div class="s">SMI University · 2027</div></div>
-        </div>
+        <div class="top"><img src="icons/python.svg" alt=""><span class="k">AI Engineering</span></div>
+        <div class="v">LLMs · RAG · Vision</div>
+        <div class="s">Agents and automation</div>
+        <div class="stack-ic"><span><img src="icons/python.svg" alt="Python"></span><span><img src="icons/langchain.svg" alt="LangGraph"></span><span><img src="icons/ollama.svg" alt="Ollama"></span><span><img src="icons/fastapi.svg" alt="FastAPI"></span><span><img src="icons/n8n.svg" alt="n8n"></span></div>
       </div>
       <div class="widget glass w4" data-depth="0.7">
-        <div class="k">Daily stack</div>
-        <div class="stack-ic"><span><img src="icons/kotlin.svg" alt="Kotlin"></span><span><img src="icons/android.svg" alt="Android"></span><span><img src="icons/jetpackcompose.svg" alt="Jetpack Compose"></span><span><img src="icons/firebase.svg" alt="Firebase"></span><span><img src="icons/python.svg" alt="Python"></span></div>
-        <div class="s" style="margin-top:8px">Kotlin, Compose, Firebase, Python</div>
+        <div class="k">The idea</div>
+        <div class="v">Mobile × AI</div>
+        <div class="s">Smart features that run where users are: in their pocket.</div>
       </div>
     </div>
   </div>
@@ -436,51 +448,44 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 </div>
 
 <section id="about" style="padding-top:clamp(70px,9vw,120px)">
-  <div class="wrap"><p class="statement" id="statement">I build Android apps that feel effortless, and the intelligence behind them.</p></div>
+  <div class="wrap"><p class="statement" id="statement">I build Android apps, and the AI that makes them smarter.</p></div>
 </section>
 
 <section class="story" id="story">
   <div class="wrap">
-    <div class="shead" style="margin-bottom:0"><span class="eyebrow">Selected work</span><h2>Four apps. <span class="grad">One scroll.</span></h2></div>
+    <div class="shead" style="margin-bottom:0"><span class="eyebrow">Selected work</span><h2>Mobile apps, <span class="grad">with AI inside.</span></h2></div>
     <div class="story-grid">
       <div class="story-text">
         <article class="chapter on" data-s="0">
-          <span class="tag glass"><img src="icons/webrtc.svg" alt="">Bitrixon · Production</span>
-          <h3>Live calls that just connect.</h3>
-          <p>Real-time audio and video calling with live streaming inside a social app. I own the WebRTC layer end to end: signaling, peer connections and media streams.</p>
-          <div class="techs"><span><img src="icons/kotlin.svg" alt="">Kotlin</span><span><img src="icons/jetpackcompose.svg" alt="">Compose</span><span><img src="icons/webrtc.svg" alt="">WebRTC</span><span><img src="icons/firebase.svg" alt="">Firebase</span></div>
+          <span class="tag glass"><img src="icons/python.svg" alt="">Android × Computer vision</span>
+          <h3>Point. Scan. Understood.</h3>
+          <p>Pharma Scan reads prescriptions through the phone camera and turns them into clear, structured information. An Android client paired with a Python vision backend.</p>
+          <div class="techs"><span><img src="icons/android.svg" alt="">Android</span><span><img src="icons/java.svg" alt="">Java</span><span><img src="icons/python.svg" alt="">Python</span></div>
         </article>
         <article class="chapter" data-s="1">
-          <span class="tag glass"><img src="icons/android.svg" alt="">Bitrixon · Production</span>
-          <h3>From kitchen to door, live.</h3>
-          <p>A food delivery platform with three roles in one app. Customers order, restaurants manage the queue, riders get assigned and tracked in real time.</p>
-          <div class="techs"><span><img src="icons/jetpackcompose.svg" alt="">Compose</span><span><img src="icons/android.svg" alt="">MVVM + Hilt</span><span><img src="icons/firebase.svg" alt="">Realtime DB</span></div>
+          <span class="tag glass"><img src="icons/android.svg" alt="">Android × LLM</span>
+          <h3>A health assistant in your pocket.</h3>
+          <p>SehatCare answers health questions in plain language and helps with appointments, doctors and clinic timings, powered by an LLM behind its own backend.</p>
+          <div class="techs"><span><img src="icons/java.svg" alt="">Java</span><span><img src="icons/nodejs.svg" alt="">Node.js</span><span><img src="icons/android.svg" alt="">Android</span></div>
         </article>
         <article class="chapter" data-s="2">
-          <span class="tag glass"><img src="icons/python.svg" alt="">AI · Computer vision</span>
-          <h3>Point. Scan. Understood.</h3>
-          <p>Pharma Scan reads prescriptions through the camera and turns them into clear, structured information, with an Android client and a Python vision backend.</p>
-          <div class="techs"><span><img src="icons/java.svg" alt="">Java</span><span><img src="icons/python.svg" alt="">Python</span><span><img src="icons/android.svg" alt="">Android</span></div>
+          <span class="tag glass"><img src="icons/android.svg" alt="">Android × AI summaries</span>
+          <h3>Long PDFs, made short.</h3>
+          <p>AI PDF Summarizer reads long documents and turns them into simple points you can scan in seconds.</p>
+          <div class="techs"><span><img src="icons/android.svg" alt="">Android</span><span><img src="icons/python.svg" alt="">AI / LLM</span></div>
         </article>
         <article class="chapter" data-s="3">
-          <span class="tag glass"><img src="icons/langchain.svg" alt="">AI · Agents</span>
-          <h3>Support that remembers.</h3>
-          <p>A stateful customer support agent that keeps context across the conversation, built with LangGraph, Groq and Supabase PostgreSQL.</p>
-          <div class="techs"><span><img src="icons/langchain.svg" alt="">LangGraph</span><span><img src="icons/supabase.svg" alt="">Supabase</span><span><img src="icons/streamlit.svg" alt="">Streamlit</span></div>
+          <span class="tag glass"><img src="icons/kotlin.svg" alt="">Android · Production</span>
+          <h3>From kitchen to door, live.</h3>
+          <p>A food delivery platform with three roles in one app. Customers order, restaurants manage the queue, riders get assigned and tracked in real time.</p>
+          <div class="techs"><span><img src="icons/kotlin.svg" alt="">Kotlin</span><span><img src="icons/jetpackcompose.svg" alt="">Compose</span><span><img src="icons/firebase.svg" alt="">Firebase</span></div>
         </article>
       </div>
       <div class="sticky">
         <div class="iphone" id="iphone">
           <div class="display">
             <div class="di"></div>
-            <div class="scr s-call on" data-s="0">
-              <div class="sb"><span class="clk">9:41</span><span>● ● ●</span></div>
-              <div class="live"><b>LIVE</b><span>1.2k watching</span></div>
-              <div class="pip"></div>
-              <div class="who"><div class="av"><img src="ahmed.webp" alt=""></div><b>Sprint demo</b><span>WebRTC · 04:12</span></div>
-              <div class="ctl"><i>🎙</i><i class="end">✕</i><i>◉</i></div>
-            </div>
-            <div class="scr s-food" data-s="1">
+            <div class="scr s-food" data-s="3">
               <svg class="map" viewBox="0 0 300 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                 <g stroke="#fff" stroke-width="14" fill="none" opacity=".95"><path d="M-20 140 H320"/><path d="M-20 330 H320"/><path d="M80 -20 V640"/><path d="M220 -20 V640"/><path d="M-20 520 L320 420"/></g>
                 <g fill="#DDE6D8"><rect x="100" y="160" width="100" height="150" rx="10"/><rect x="240" y="350" width="80" height="60" rx="10"/></g>
@@ -493,19 +498,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
                 <div class="steps"><i class="d"></i><i class="d"></i><i class="a"></i><i></i></div>
                 <div class="roles3"><span>Ordered</span><span>Cooking</span><span>On the way</span><span>Delivered</span></div></div>
             </div>
-            <div class="scr s-scan" data-s="2">
+            <div class="scr s-scan on" data-s="0">
               <div class="sb"><span class="clk">9:41</span><span>● ● ●</span></div>
               <div class="paper"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="frame"></div><div class="beam"></div>
               <div class="res"><b>Prescription detected</b><div class="r"><span>Medicine</span><i></i></div><div class="r"><span>Dosage</span><i style="width:40%"></i></div><div class="r"><span>Schedule</span><i style="width:48%"></i></div></div>
             </div>
-            <div class="scr s-chat" data-s="3">
+            <div class="scr s-chat" data-s="1">
               <div class="sb"><span class="clk">9:41</span><span>● ● ●</span></div>
-              <div class="hd"><b>Support</b><span>● Online</span></div>
-              <div class="msgs"><div class="m u">Hi, my order hasn't arrived yet.</div><div class="m a">I can help with that. Can you share your order number?</div><div class="m u">It's the one from this morning.</div><div class="m a">Found it from earlier in our chat. It's out for delivery now.</div><div class="typing"><i></i><i></i><i></i></div></div>
-              <div class="in">Message</div>
+              <div class="hd"><b>SehatCare</b><span>● AI assistant</span></div>
+              <div class="msgs"><div class="m u">Which clinics near me are open today?</div><div class="m a">Three clinics nearby are open today. Want me to book a slot?</div><div class="m u">Yes, the earliest one please.</div><div class="m a">Done. Your appointment details are in Appointments.</div><div class="typing"><i></i><i></i><i></i></div></div>
+              <div class="in">Ask about your health…</div>
             </div>
-          </div>
+            <div class="scr s-pdf" data-s="2">
+              <div class="sb"><span class="clk">9:41</span><span>● ● ●</span></div>
+              <div class="doc"><span class="pdf">PDF</span><div><b>Annual-report.pdf</b><small>Summarizing…</small></div></div>
+              <div class="sum"><b>Summary</b><div class="pt"><i></i><span></span></div><div class="pt"><i></i><span style="width:72%"></span></div><div class="pt"><i></i><span style="width:84%"></span></div><div class="pt"><i></i><span style="width:60%"></span></div><div class="pt"><i></i><span style="width:78%"></span></div></div>
+              <div class="pdfbtn">Ask this document</div>
+            </div>
         </div>
       </div>
     </div>
@@ -521,14 +531,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <div class="tile glass t-c"><span class="k">Open source</span><div class="num"><span data-n="26">26</span></div><p>Public repositories on GitHub.</p></div>
       <div class="tile glass t-d"><span class="k">whoami.kt</span>
 <pre class="code"><span class="k">data class</span> <span class="t">Ahmed</span>(
-  <span class="k">val</span> role  = <span class="s">"Android Dev @ Bitrixon"</span>,
-  <span class="k">val</span> study = <span class="s">"BS AI, SMIU '27"</span>,
-  <span class="k">val</span> focus = listOf(<span class="s">"Compose"</span>, <span class="s">"WebRTC"</span>, <span class="s">"LLMs"</span>),
-  <span class="k">val</span> hafiz = <span class="k">true</span> <span class="c">// memorised the Quran</span>
+  <span class="k">val</span> role  = <span class="s">"Android Developer @ PAK DATA"</span>,
+  <span class="k">val</span> core  = listOf(<span class="s">"Android"</span>, <span class="s">"Kotlin"</span>, <span class="s">"Java"</span>),
+  <span class="k">val</span> also  = listOf(<span class="s">"LLMs"</span>, <span class="s">"RAG"</span>, <span class="s">"Vision"</span>),
+  <span class="k">val</span> study = <span class="s">"BS Artificial Intelligence"</span>
 )</pre></div>
-      <div class="tile glass t-e hafiz"><span class="k">Also</span><h3>Hafiz-e-Quran.</h3><p>Memorised the Quran at Iqra Rauzat ul Quran. The same discipline goes into every codebase: patience, precision and repetition until it's right.</p></div>
+      <div class="tile glass t-e duo"><span class="k">Two specialities</span><h3>Android, <span class="grad">plus AI.</span></h3><p>Native Android in Kotlin and Java is my core. AI engineering is my second craft: LLMs, RAG, agents and computer vision. My best work puts the two together.</p></div>
       <div class="tile glass t-f"><span class="k">Toolkit</span><div class="icons" id="icons"></div></div>
-      <div class="tile glass t-g"><span class="k">Education</span><h3>BS Artificial Intelligence</h3><p>Sindh Madressatul Islam University, 2023 – 2027. Intermediate from PECHS College.</p></div>
+      <div class="tile glass t-g"><span class="k">Education</span><h3>BS Artificial Intelligence</h3><p>Sindh Madressatul Islam University, Karachi.</p></div>
     </div>
   </div>
 </section>
@@ -538,21 +548,32 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <div class="shead"><span class="eyebrow">Experience</span><h2>Where I've <span class="grad">built.</span></h2></div>
     <div class="groups">
       <div>
-        <div class="group-h"><h3>Android Developer · Bitrixon</h3><span>Nov 2025 – Present · Remote, KSA</span></div>
+        <div class="group-h"><h3>Android Developer · PAK DATA</h3><span>Current · PDMS</span></div>
         <div class="list glass">
-          <div class="row"><span class="ic"><img src="icons/webrtc.svg" alt=""></span><p><b>Real-time calling and live streaming.</b> Architected WebRTC audio/video and streaming end to end: signaling, peer connections, media streams.</p></div>
-          <div class="row"><span class="ic"><img src="icons/android.svg" alt=""></span><p><b>Food delivery platform.</b> Customer, restaurant and rider flows with dynamic order management and live status tracking.</p></div>
-          <div class="row"><span class="ic"><img src="icons/kotlin.svg" alt=""></span><p><b>Hotel booking.</b> Room listings, availability calendars, reservations and payment integration.</p></div>
-          <div class="row"><span class="ic"><img src="icons/firebase.svg" alt=""></span><p><b>Architecture.</b> MVVM with Dagger Hilt across feature modules; Firebase Auth, Firestore and Realtime Database for live sync.</p></div>
-          <div class="row"><span class="ic"><img src="icons/jetpackcompose.svg" alt=""></span><p><b>Jetpack Compose UI.</b> Custom components and animation, shipped with an Agile team through reviews and iterative releases.</p></div>
+          <div class="row"><span class="ic"><img src="icons/android.svg" alt=""></span><p><b>Android development for PDMS.</b> Building and maintaining the PDMS Android apps in Kotlin and Java.</p></div>
         </div>
       </div>
       <div>
-        <div class="group-h"><h3>Android &amp; Full-Stack · Freelance</h3><span>Jul 2022 – Present</span></div>
+        <div class="group-h"><h3>Android Developer · Bitrixon</h3><span>1 year · 2025 – 2026 · Remote</span></div>
         <div class="list glass">
-          <div class="row"><span class="ic"><img src="icons/flutter.svg" alt=""></span><p><b>Complete apps for clients.</b> Social media, AI, e-commerce, media and utilities, local and remote.</p></div>
-          <div class="row"><span class="ic"><img src="icons/nodejs.svg" alt=""></span><p><b>Both sides of the stack.</b> Android and Flutter clients, Node.js and NestJS backends, REST APIs and databases.</p></div>
-          <div class="row"><span class="ic"><img src="icons/git.svg" alt=""></span><p><b>Idea to delivery.</b> Each project taken through development, testing and final hand-off.</p></div>
+          <div class="row"><span class="ic"><img src="icons/kotlin.svg" alt=""></span><p><b>Production Android apps.</b> Core team member on live apps across social media, food delivery and hospitality.</p></div>
+          <div class="row"><span class="ic"><img src="icons/jetpackcompose.svg" alt=""></span><p><b>Features end to end.</b> Real-time audio/video calling, a multi-role food delivery flow and a hotel booking module, built in Jetpack Compose.</p></div>
+          <div class="row"><span class="ic"><img src="icons/firebase.svg" alt=""></span><p><b>Clean architecture.</b> MVVM with Dagger Hilt across feature modules, with Firebase Auth, Firestore and Realtime Database.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="group-h"><h3>AI Engineering</h3><span>Projects · ongoing</span></div>
+        <div class="list glass">
+          <div class="row"><span class="ic"><img src="icons/python.svg" alt=""></span><p><b>AI inside mobile apps.</b> LLM health assistant (SehatCare), prescription reading with computer vision (Pharma Scan) and an AI PDF summarizer, each with an Android client.</p></div>
+          <div class="row"><span class="ic"><img src="icons/langchain.svg" alt=""></span><p><b>Agents and RAG.</b> A stateful support agent on LangGraph, Groq and Supabase PostgreSQL.</p></div>
+          <div class="row"><span class="ic"><img src="icons/n8n.svg" alt=""></span><p><b>Automation.</b> Local Gmail automation with n8n and a self-hosted Ollama model.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="group-h"><h3>Mobile App Developer · Freelance</h3><span>2022 – Present</span></div>
+        <div class="list glass">
+          <div class="row"><span class="ic"><img src="icons/flutter.svg" alt=""></span><p><b>Complete apps for clients.</b> Android and Flutter apps for social media, AI, e-commerce, media and utilities, from idea to delivery.</p></div>
+          <div class="row"><span class="ic"><img src="icons/nodejs.svg" alt=""></span><p><b>The backend too.</b> Node.js, NestJS and FastAPI services, REST APIs and databases behind the apps.</p></div>
         </div>
       </div>
     </div>
@@ -598,7 +619,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   const I=n=>`icons/${n}.svg`;
 
   /* data */
-  const tech=[['kotlin','Kotlin'],['android','Android'],['jetpackcompose','Compose'],['java','Java'],['flutter','Flutter'],['dart','Dart'],['firebase','Firebase'],['webrtc','WebRTC'],['nodejs','Node.js'],['nestjs','NestJS'],['python','Python'],['fastapi','FastAPI'],['mongodb','MongoDB'],['postgresql','PostgreSQL'],['supabase','Supabase'],['langchain','LangGraph'],['ollama','Ollama'],['n8n','n8n'],['streamlit','Streamlit'],['git','Git'],['github','GitHub']];
+  const tech=[['android','Android'],['kotlin','Kotlin'],['java','Java'],['jetpackcompose','Compose'],['flutter','Flutter'],['firebase','Firebase'],['python','Python'],['langchain','LangGraph'],['ollama','Ollama'],['fastapi','FastAPI'],['n8n','n8n'],['supabase','Supabase'],['nodejs','Node.js'],['mongodb','MongoDB'],['postgresql','PostgreSQL'],['streamlit','Streamlit'],['dart','Dart'],['webrtc','WebRTC'],['git','Git'],['github','GitHub']];
   $('#icons').innerHTML=tech.slice(0,18).map(([f,n])=>`<div class="app"><i><img src="${I(f)}" alt=""></i><span>${n}</span></div>`).join('');
   const mq=tech.map(([f,n])=>`<span class="lg"><img src="${I(f)}" alt="">${n}</span>`).join('');
   $('#marq').innerHTML=mq+mq;
@@ -634,7 +655,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
   /* island */
   const isl=$('#island'), txt=$('#islandTxt');
-  const msgs=['Available for new work','Now building: WebRTC live streaming','Android Developer at Bitrixon','BS Artificial Intelligence, class of 2027','Based in Karachi, Pakistan'];
+  const msgs=['Available for new work','Android Developer at PAK DATA','Mobile apps with AI inside','Kotlin · Java · LLMs · RAG','Based in Karachi, Pakistan'];
   let mi=0; const fit=()=>{isl.style.width=(txt.scrollWidth+52)+'px';};
   fit(); if(document.fonts) document.fonts.ready.then(fit);
   if(!reduce) setInterval(()=>{isl.classList.add('swap');setTimeout(()=>{mi=(mi+1)%msgs.length;txt.textContent=msgs[mi];fit();isl.style.height='44px';setTimeout(()=>isl.style.height='37px',420);isl.classList.remove('swap');},260);},3200);
@@ -696,9 +717,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     L.innerHTML=`<div class="wall"></div><div class="isl" id="lisl"><span class="lk">🔓 Face recognised · Ahmed</span></div>
       <div class="date">${day}</div><div class="time">${fmt({hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?[AP]M/,'')}</div>
       <div class="notes">
-        <div class="note"><span class="ai"><img src="${I('linkedin')}" alt=""></span><div class="nt"><div class="nh"><span>LinkedIn</span><span>now</span></div><b>Ahmed Iftikhar</b><p>Android Engineer &amp; AI Engineer · open to new work</p></div></div>
-        <div class="note"><span class="ai"><img src="${I('webrtc')}" alt=""></span><div class="nt"><div class="nh"><span>Bitrixon</span><span>2m ago</span></div><b>Live streaming shipped</b><p>Real-time calls on WebRTC, built with Jetpack Compose</p></div></div>
-        <div class="note"><span class="ai"><img src="${I('github')}" alt=""></span><div class="nt"><div class="nh"><span>GitHub</span><span>5m ago</span></div><b>26 public repositories</b><p>From Android apps to LangGraph agents</p></div></div>
+        <div class="note"><span class="ai"><img src="${I('linkedin')}" alt=""></span><div class="nt"><div class="nh"><span>LinkedIn</span><span>now</span></div><b>Ahmed Iftikhar</b><p>Mobile App Developer &amp; AI Engineer · open to new work</p></div></div>
+        <div class="note"><span class="ai"><img src="${I('android')}" alt=""></span><div class="nt"><div class="nh"><span>PAK DATA</span><span>2m ago</span></div><b>Android Developer · PDMS</b><p>Building Android apps in Kotlin and Java</p></div></div>
+        <div class="note"><span class="ai"><img src="${I('github')}" alt=""></span><div class="nt"><div class="nh"><span>GitHub</span><span>5m ago</span></div><b>26 public repositories</b><p>Android apps with AI inside, plus LangGraph agents</p></div></div>
       </div>
       <div class="hint">Tap or scroll to open</div><div class="bar"></div>`;
     document.body.appendChild(L); document.documentElement.style.overflow='hidden'; if(lenis) lenis.stop();
