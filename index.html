@@ -444,6 +444,52 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px) scale(.9);opacity:0;padding:12px 20px;border-radius:999px;font-size:15px;font-weight:600;z-index:80;transition:opacity .3s,transform .6s var(--spring);pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
 
+
+/* ===== AI assistant ===== */
+.ai-fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:10px;height:54px;padding:5px 18px 5px 5px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;color:var(--ink);transition:transform .6s var(--spring)}
+.ai-fab:hover{transform:translateY(-3px) scale(1.03)}
+.ai-fab .av{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none}
+.ai-fab .av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.ai-fab .av::after{content:"";position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#30D158;box-shadow:0 0 0 2px #fff}
+.ai-fab b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.ai-fab small{display:block;font-size:11.5px;color:var(--ink3);font-weight:500;text-align:left}
+.ai-fab.open{transform:scale(.9);opacity:0;pointer-events:none}
+[hidden]{display:none!important}
+.ai-panel{padding:0!important;position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:91;width:min(390px,calc(100vw - 36px));height:min(600px,calc(100dvh - 120px));display:flex;flex-direction:column;border-radius:30px;overflow:hidden;
+  transform-origin:100% 100%;transform:scale(.6) translateY(30px);opacity:0;pointer-events:none;transition:transform .7s var(--spring),opacity .3s}
+.ai-panel.open{transform:none;opacity:1;pointer-events:auto}
+.ai-head{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;border-bottom:1px solid var(--line)}
+.ai-head .av{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none}
+.ai-head .av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.ai-head b{display:block;font-size:15.5px;letter-spacing:-.02em}
+.ai-head span{display:block;font-size:12px;color:var(--ink3)}
+.ai-head .x{margin-left:auto;width:32px;height:32px;border-radius:50%;border:0;background:rgba(118,118,128,.14);cursor:pointer;font-size:15px;color:var(--ink2);display:grid;place-items:center}
+.ai-body{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.bub{max-width:84%;padding:10px 14px;border-radius:20px;font-size:14.5px;line-height:1.42;letter-spacing:-.01em;white-space:pre-wrap;word-wrap:break-word;animation:bub .5s var(--spring)}
+@keyframes bub{from{transform:translateY(8px) scale(.96);opacity:0}}
+.bub.me{align-self:flex-end;background:#0A84FF;color:#fff;border-bottom-right-radius:6px}
+.bub.bot{align-self:flex-start;background:rgba(255,255,255,.9);color:var(--ink);border-bottom-left-radius:6px;box-shadow:0 0 0 .5px rgba(0,0,0,.06)}
+.bub.bot a{color:var(--blue)}
+.bub.err{background:rgba(255,59,48,.1);color:#B3261E}
+.ai-typing{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.9)}
+.ai-typing i{width:7px;height:7px;border-radius:50%;background:#8E8E93;animation:ty 1.2s infinite}
+.ai-typing i:nth-child(2){animation-delay:.15s}.ai-typing i:nth-child(3){animation-delay:.3s}
+.ai-sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.ai-sugg button{font-family:inherit;font-size:13px;font-weight:500;color:var(--blue);background:rgba(0,113,227,.09);border:0;border-radius:999px;padding:7px 12px;cursor:pointer;transition:background .2s}
+.ai-sugg button:hover{background:rgba(0,113,227,.16)}
+.ai-form{display:flex;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.ai-form input{flex:1;min-width:0;height:42px;border-radius:21px;border:1px solid rgba(0,0,0,.1);background:rgba(255,255,255,.85);padding:0 16px;font-family:inherit;font-size:15px;color:var(--ink);outline:none}
+.ai-form input:focus{border-color:rgba(0,113,227,.5);box-shadow:0 0 0 3px rgba(0,113,227,.15)}
+.ai-form button{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;transition:transform .4s var(--spring)}
+.ai-form button:disabled{opacity:.4}
+.ai-form button:active{transform:scale(.9)}
+.ai-note{font-size:11px;color:var(--ink3);text-align:center;padding:0 12px 8px}
+@media(max-width:520px){
+  .ai-fab b{font-size:14px}.ai-fab small{display:none}.ai-fab{height:50px;padding-right:16px}
+  .ai-panel{right:0;left:0;bottom:0;width:100%;height:min(82dvh,640px);border-radius:28px 28px 0 0;transform:translateY(100%);}
+  .ai-panel.open{transform:none}
+}
+
 .pre{opacity:0;transform:translateY(46px) scale(.97);filter:blur(8px)}
 .in{opacity:1;transform:none;filter:none;transition:opacity .9s var(--soft),transform 1.3s var(--spring),filter .9s var(--soft)}
 @media(prefers-reduced-motion:reduce){.field i,.bars i,.marq .tr,.grad,.route,.rider,.beam,.typing i,.steps i.a,.s-pdf .pt span,.visual .main .scan,.visual .live::before{animation:none}.pre{opacity:1;transform:none;filter:none}.chapter{opacity:1;transform:none}*{transition-duration:.01ms!important}}
@@ -723,6 +769,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 <footer><div class="wrap"><span>Designed and built by Ahmed Iftikhar in Karachi.</span><span>© 2026 Ahmed Iftikhar</span></div></footer>
 </main>
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+<button class="ai-fab glass" id="aiFab" type="button" aria-label="Ask Ahmed's AI assistant"><span class="av"><img src="ahmed.webp" alt=""></span><span><b>Ask my AI</b><small>About my work, skills, availability</small></span></button>
+<section class="ai-panel glass" id="aiPanel" role="dialog" aria-label="Ahmed's AI assistant" aria-hidden="true">
+  <div class="ai-head"><span class="av"><img src="ahmed.webp" alt=""></span><div><b>Ahmed's AI assistant</b><span>Answers from his portfolio · may make mistakes</span></div><button class="x" id="aiClose" type="button" aria-label="Close chat">✕</button></div>
+  <div class="ai-body" id="aiBody" aria-live="polite"></div>
+  <div class="ai-sugg" id="aiSugg"><button type="button">What's his Android experience?</button><button type="button">Tell me about the CCTV project</button><button type="button">Which AI tools does he use?</button><button type="button">Is he open to work?</button></div>
+  <form class="ai-form" id="aiForm" autocomplete="off"><input id="aiInput" type="text" maxlength="600" placeholder="Ask about Ahmed…" aria-label="Your question"><button id="aiSend" type="submit" aria-label="Send">↑</button></form>
+</section>
+
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
@@ -811,6 +865,39 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     iphone.classList.add('ping');setTimeout(()=>iphone.classList.remove('ping'),700);}
   const chIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting) show(+en.target.dataset.s);}),{rootMargin:'-48% 0px -48% 0px'});
   chs.forEach(c=>chIO.observe(c));
+
+
+  /* ===== AI assistant ===== */
+  (function assistant(){
+    const CHAT_URL = 'https://ahmed-portfolio-chat.hafiz-ahmed.workers.dev/';
+    const fab=$('#aiFab'), panel=$('#aiPanel'), body=$('#aiBody'), form=$('#aiForm'), input=$('#aiInput'), send=$('#aiSend'), sugg=$('#aiSugg');
+    if(!fab) return;
+    const history=[]; let busy=false, greeted=false;
+    const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const linkify=t=>esc(t).replace(/(https?:\/\/[^\s)]+|(?:play\.google\.com|github\.com|linkedin\.com|ahmediftikhar02\.github\.io)\/[^\s),]+)/g,u=>`<a href="${u.startsWith('http')?u:'https://'+u}" target="_blank" rel="noopener">${u}</a>`).replace(/([\w.+-]+@[\w-]+\.[\w.]+)/g,'<b>$1</b>');
+    function add(role,text,cls){const d=document.createElement('div');d.className='bub '+(role==='user'?'me':'bot')+(cls?' '+cls:'');d.innerHTML=role==='user'?esc(text):linkify(text);body.appendChild(d);body.scrollTop=body.scrollHeight;return d;}
+    function open(){panel.classList.add('open');panel.setAttribute('aria-hidden','false');fab.classList.add('open');if(lenis)lenis.stop();
+      if(!greeted){greeted=true;add('assistant',"Hi! I'm Ahmed's AI assistant. Ask me anything about his Android and AI work, projects, or how to reach him.");}
+      setTimeout(()=>input.focus(),350);}
+    function close(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');fab.classList.remove('open');if(lenis)lenis.start();fab.focus();}
+    fab.addEventListener('click',open); $('#aiClose').addEventListener('click',close);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))close();});
+    sugg.addEventListener('click',e=>{const b=e.target.closest('button');if(b){input.value=b.textContent;form.requestSubmit();}});
+    form.addEventListener('submit',async e=>{
+      e.preventDefault(); const q=input.value.trim(); if(!q||busy) return;
+      busy=true; send.disabled=true; input.value=''; sugg.hidden=true;
+      add('user',q); history.push({role:'user',content:q});
+      const t=document.createElement('div'); t.className='ai-typing'; t.innerHTML='<i></i><i></i><i></i>'; body.appendChild(t); body.scrollTop=body.scrollHeight;
+      try{
+        if(!CHAT_URL) throw new Error("The assistant is being set up. Meanwhile, email Ahmed at ahmediftikharsheikh401@gmail.com.");
+        const res=await fetch(CHAT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-8)})});
+        const data=await res.json().catch(()=>({}));
+        if(!res.ok||!data.reply) throw new Error(data.error||'Something went wrong. Please try again.');
+        t.remove(); add('assistant',data.reply); history.push({role:'assistant',content:data.reply});
+      }catch(err){ t.remove(); add('assistant',err.message||'Network error. Please try again.','err'); history.pop(); }
+      busy=false; send.disabled=false; input.focus();
+    });
+  })();
 
   if(reduce){return;}
 
