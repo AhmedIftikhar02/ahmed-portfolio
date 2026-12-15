@@ -188,6 +188,31 @@ section{padding-block:clamp(80px,11vw,140px)}
 .statement{font-size:clamp(32px,5vw,64px);line-height:1.12;letter-spacing:-.04em;font-weight:600;max-width:20ch;margin:0 auto;text-align:center;
   background:linear-gradient(90deg,var(--ink) 0 var(--fill,100%),rgba(29,29,31,.18) var(--fill,100%) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
+/* ===== production apps ===== */
+.prod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1000px;margin:0 auto}
+.papp{display:flex;flex-direction:column;gap:18px;padding:28px;border-radius:var(--r-xl);transition:transform .7s var(--spring)}
+.papp:hover{transform:translateY(-6px)}
+.papp .top{display:flex;gap:18px;align-items:center}
+.papp .aicon{flex:none;width:96px;height:96px;border-radius:22.5%;overflow:hidden;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 14px 30px -12px rgba(0,0,0,.35);transition:transform .8s var(--spring)}
+.papp:hover .aicon{transform:scale(1.06) rotate(-4deg)}
+.papp .aicon img{width:100%;height:100%;object-fit:cover}
+.papp h3{font-size:clamp(24px,2.6vw,30px);line-height:1.1}
+.papp .by{font-size:14px;color:var(--ink3);margin-top:4px}
+.papp .stats{display:flex;gap:0;border-block:1px solid var(--line)}
+.papp .stats div{flex:1;padding:12px 0;text-align:center;min-width:0}
+.papp .stats div + div{border-left:1px solid var(--line)}
+.papp .stats b{display:block;font-size:17px;letter-spacing:-.02em}
+.papp .stats span{font-size:12px;color:var(--ink3)}
+.papp p{color:var(--ink2);font-size:15.5px}
+.gplay{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;height:50px;padding:0 20px 0 16px;border-radius:14px;background:#000;color:#fff;transition:transform .6s var(--spring),box-shadow .3s;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.gplay:hover{transform:translateY(-2px) scale(1.02)}
+.gplay img{width:22px;height:22px;filter:invert(1)}
+.gplay small{display:block;font-size:10px;letter-spacing:.04em;text-transform:uppercase;opacity:.8;line-height:1}
+.gplay b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.live-dot{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#248A3D;background:rgba(52,199,89,.14);padding:4px 10px;border-radius:999px;margin-top:8px}
+.live-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:#34C759}
+@media(max-width:760px){.prod-grid{grid-template-columns:1fr}.papp{padding:22px}.papp .aicon{width:80px;height:80px}}
+
 /* ===== pinned phone story ===== */
 .story{padding-block:0}
 .story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
@@ -312,7 +337,7 @@ section{padding-block:clamp(80px,11vw,140px)}
 .app:hover i{transform:translateY(-6px) scale(1.08) rotate(-3deg)}
 .app span{font-size:11.5px;color:var(--ink2);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .duo{background:linear-gradient(160deg,rgba(240,246,255,.85),rgba(245,236,255,.55))}
-@media(max-width:520px){.code{font-size:11px}.tile{padding:22px}}
+@media(max-width:520px){.code{font-size:11px}.tile{padding:22px}.row{flex-wrap:wrap}.row p{flex:1 1 calc(100% - 46px)!important;min-width:0}.row .gp-link{margin-left:46px}}
 @media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.t-a,.t-b{grid-column:span 1}.t-c,.t-d,.t-e,.t-f,.t-g{grid-column:span 2}.icons{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* grouped list */
@@ -326,6 +351,8 @@ section{padding-block:clamp(80px,11vw,140px)}
 .row + .row::before{content:"";position:absolute;left:66px;right:0;top:0;height:1px;background:var(--line)}
 .row .ic{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 2px 6px -2px rgba(0,0,0,.2)}
 .row .ic img{width:20px;height:20px}
+.row .ic.app-ic{overflow:hidden;padding:0}.row .ic.app-ic img{width:100%;height:100%}
+.row .gp-link{flex:none;align-self:center;font-size:13px;font-weight:600;color:var(--blue);background:rgba(0,113,227,.1);padding:6px 12px;border-radius:999px;white-space:nowrap}
 .row p{font-size:15.5px;color:#3A3A3C;letter-spacing:-.01em;padding-top:5px}
 .row p b{color:var(--ink);font-weight:600}
 
@@ -451,6 +478,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   <div class="wrap"><p class="statement" id="statement">I build Android apps, and the AI that makes them smarter.</p></div>
 </section>
 
+<section id="production" style="padding-top:0">
+  <div class="wrap">
+    <div class="shead"><span class="eyebrow">At PAK DATA</span><h2>Live on <span class="grad">Google Play.</span></h2><p>Production Android apps I work on as part of the PAK DATA team.</p></div>
+    <div class="prod-grid">
+      <article class="papp glass">
+        <div class="top"><div class="aicon"><img src="apps/qurantv.png" alt="Quran Majeed TV app icon"></div><div><h3>Quran Majeed TV</h3><div class="by">Pakdata · Android</div><span class="live-dot">In production</span></div></div>
+        <div class="stats"><div><b>1M+</b><span>Downloads</span></div><div><b>Android</b><span>Platform</span></div><div><b>Pakdata</b><span>Publisher</span></div></div>
+        <p>Quran recitation by renowned reciters, with animated Quran text over high-definition background videos.</p>
+        <a class="gplay" href="https://play.google.com/store/apps/details?id=com.pakdata.qurantv" target="_blank" rel="noopener"><img src="icons/googleplay.svg" alt=""><span><small>Get it on</small><b>Google Play</b></span></a>
+      </article>
+      <article class="papp glass">
+        <div class="top"><div class="aicon"><img src="apps/kitabi.png" alt="Kitabi app icon"></div><div><h3>Kitabi</h3><div class="by">Pakdata · Android</div><span class="live-dot">In production</span></div></div>
+        <div class="stats"><div><b>10K+</b><span>Downloads</span></div><div><b>Android</b><span>Platform</span></div><div><b>Pakdata</b><span>Publisher</span></div></div>
+        <p>An Urdu book reading app with a large library of ebooks and audiobooks.</p>
+        <a class="gplay" href="https://play.google.com/store/apps/details?id=com.pakdata.kitabi" target="_blank" rel="noopener"><img src="icons/googleplay.svg" alt=""><span><small>Get it on</small><b>Google Play</b></span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="story" id="story">
   <div class="wrap">
     <div class="shead" style="margin-bottom:0"><span class="eyebrow">Selected work</span><h2>Mobile apps, <span class="grad">with AI inside.</span></h2></div>
@@ -550,7 +597,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <div>
         <div class="group-h"><h3>Android Developer · PAK DATA</h3><span>Current · PDMS</span></div>
         <div class="list glass">
-          <div class="row"><span class="ic"><img src="icons/android.svg" alt=""></span><p><b>Android development for PDMS.</b> Building and maintaining the PDMS Android apps in Kotlin and Java.</p></div>
+          <div class="row"><span class="ic app-ic"><img src="apps/qurantv.png" alt=""></span><p style="flex:1"><b>Quran Majeed TV.</b> Production Android app with 1M+ downloads on Google Play.</p><a class="gp-link" href="https://play.google.com/store/apps/details?id=com.pakdata.qurantv" target="_blank" rel="noopener">Google Play ↗</a></div>
+          <div class="row"><span class="ic app-ic"><img src="apps/kitabi.png" alt=""></span><p style="flex:1"><b>Kitabi.</b> Urdu ebooks and audiobooks app, live on Google Play.</p><a class="gp-link" href="https://play.google.com/store/apps/details?id=com.pakdata.kitabi" target="_blank" rel="noopener">Google Play ↗</a></div>
         </div>
       </div>
       <div>
@@ -718,7 +766,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
       <div class="date">${day}</div><div class="time">${fmt({hour:'numeric',minute:'2-digit',hour12:true}).replace(/\s?[AP]M/,'')}</div>
       <div class="notes">
         <div class="note"><span class="ai"><img src="${I('linkedin')}" alt=""></span><div class="nt"><div class="nh"><span>LinkedIn</span><span>now</span></div><b>Ahmed Iftikhar</b><p>Mobile App Developer &amp; AI Engineer · open to new work</p></div></div>
-        <div class="note"><span class="ai"><img src="${I('android')}" alt=""></span><div class="nt"><div class="nh"><span>PAK DATA</span><span>2m ago</span></div><b>Android Developer · PDMS</b><p>Building Android apps in Kotlin and Java</p></div></div>
+        <div class="note"><span class="ai" style="padding:0;overflow:hidden"><img src="apps/qurantv.png" alt="" style="width:100%;height:100%"></span><div class="nt"><div class="nh"><span>PAK DATA</span><span>2m ago</span></div><b>Quran Majeed TV · 1M+ downloads</b><p>Android apps I work on, live on Google Play</p></div></div>
         <div class="note"><span class="ai"><img src="${I('github')}" alt=""></span><div class="nt"><div class="nh"><span>GitHub</span><span>5m ago</span></div><b>26 public repositories</b><p>Android apps with AI inside, plus LangGraph agents</p></div></div>
       </div>
       <div class="hint">Tap or scroll to open</div><div class="bar"></div>`;
@@ -737,7 +785,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
   /* reveals */
   const vh=innerHeight;
-  const items=$$('.shead, .tile, .groups > div, .contact-card, .statement, .logos, .card');
+  const items=$$('.shead, .tile, .groups > div, .contact-card, .statement, .logos, .card, .papp');
   items.forEach(el=>{if(el.getBoundingClientRect().top>vh*.95) el.classList.add('pre');});
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;const d=Math.max(0,[...el.parentElement.children].indexOf(el))%6*80;setTimeout(()=>{el.classList.add('in');el.classList.remove('pre');},d);io.unobserve(el);}),{rootMargin:'0px 0px -8% 0px'});
   items.forEach(el=>el.classList.contains('pre')&&io.observe(el));
